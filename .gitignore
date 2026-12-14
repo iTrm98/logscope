@@ -1,0 +1,10 @@
+# Large logs generated for benchmarks
+*.log
+*.log.gz
+!logscope/tests/sample.log
+
+# Editor and OS files
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
