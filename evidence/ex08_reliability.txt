@@ -1,0 +1,8 @@
+$ cd examples && bash ex08_reliability.sh
+f continued after false
+unset var: []
+bash: line 1: undefined_var: unbound variable
+status without pipefail: 0
+status with pipefail: 1
+[exit status 0]
+

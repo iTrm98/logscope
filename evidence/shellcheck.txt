@@ -1,0 +1,3 @@
+$ shellcheck logscope/logscope.sh logscope/tests/gen_log.sh logscope/tests/naive_top_ips.sh
+[exit status 0]
+

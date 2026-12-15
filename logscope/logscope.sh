@@ -2,6 +2,7 @@
 # logscope - summarise web server access logs in combined log format.
 # Exit status: 0 ok, 1 usage error, 2 unreadable file, 3 no matching requests.
 set -euo pipefail
+export LC_ALL=C  # byte-wise sort and awk: same output, faster with gawk
 
 readonly PROG=${0##*/}
 top_n=10
@@ -40,7 +41,7 @@ parse_args() {
 read_logs() {  # print every input file, decompressing .gz files
   local f
   for f in "$@"; do
-    case $f in *.gz) gzip -dc -- "$f" ;; *) cat -- "$f" ;; esac
+    case $f in *.gz) gzip -dc -- "$f" ;; *) cat -- "$f" ;; esac || die "cannot read '$f'" 2
   done
 }
 
@@ -65,7 +66,7 @@ summary() {  # request count, unique clients, data sent, status classes
 }
 
 top() {  # top COLUMN TITLE - most frequent values in one column
-  printf '\nTop %d %s\n' "$top_n" "$2"
+  printf '\nTop %s %s\n' "$top_n" "$2"
   cut -f "$1" "$tsv" | sort | uniq -c | sort -rn |
     awk -v n="$top_n" 'NR <= n { printf "  %8d  %s\n", $1, $2 }'  # not head: SIGPIPE
 }

@@ -1,0 +1,10 @@
+$ cd examples && bash ex03_scope.sh
+show sees x=caller's local
+show sees x=global
+[exit status 0]
+
+$ cd examples && python3 ex03_scope.py
+show sees x=global
+show sees x=global
+[exit status 0]
+

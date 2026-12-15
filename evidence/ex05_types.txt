@@ -1,0 +1,8 @@
+$ cd examples && bash ex05_types.sh
+5+3
+8
+6
+3
+3.50
+[exit status 0]
+

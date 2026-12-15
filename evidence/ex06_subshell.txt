@@ -1,0 +1,5 @@
+$ cd examples && bash ex06_subshell.sh
+after pipe: 0
+after process substitution: 3
+[exit status 0]
+

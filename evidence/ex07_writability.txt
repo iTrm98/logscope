@@ -1,0 +1,9 @@
+$ cd examples && bash ex07_writability.sh sample.txt
+      4 the
+      3 fox
+      2 dog
+4 the
+3 fox
+2 dog
+[exit status 0]
+

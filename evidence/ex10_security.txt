@@ -1,0 +1,6 @@
+$ cd examples && bash ex10_security.sh
+Hello world
+INJECTED: <user>
+Hello world; echo INJECTED: $(whoami)
+[exit status 0]
+

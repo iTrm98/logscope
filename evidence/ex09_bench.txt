@@ -1,0 +1,25 @@
+run 1
+real	0m1.676s
+real	0m0.059s
+real	0m0.036s
+real	0m1.699s
+real	0m0.002s
+run 2
+real	0m1.628s
+real	0m0.056s
+real	0m0.038s
+real	0m1.689s
+real	0m0.002s
+run 3
+real	0m1.659s
+real	0m0.054s
+real	0m0.037s
+real	0m1.699s
+real	0m0.002s
+
+mean of 3 runs (seconds)
+bash-loop      1.654
+python         0.056
+awk            0.037
+expr-1000      1.696
+builtin-1000   0.002

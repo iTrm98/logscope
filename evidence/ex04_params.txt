@@ -1,0 +1,6 @@
+$ cd examples && bash ex04_params.sh
+count=2 first=a b all=[a b c]
+v=42
+4 is even (status 0)
+[exit status 0]
+

@@ -1,0 +1,40 @@
+$ cd examples && shellcheck ex13_bad_backup.sh
+
+In ex13_bad_backup.sh line 3:
+for f in $(ls *.txt); do
+         ^---------^ SC2045 (error): Iterating over ls output is fragile. Use globs.
+              ^-- SC2035 (info): Use ./*glob* or -- *glob* so names with dashes won't become options.
+
+
+In ex13_bad_backup.sh line 4:
+  cp $f /tmp/backup/$f
+     ^-- SC2086 (info): Double quote to prevent globbing and word splitting.
+                    ^-- SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+  cp "$f" /tmp/backup/"$f"
+
+
+In ex13_bad_backup.sh line 6:
+cd /tmp/backup
+^------------^ SC2164 (warning): Use 'cd ... || exit' or 'cd ... || return' in case cd fails.
+
+Did you mean:
+cd /tmp/backup || exit
+
+
+In ex13_bad_backup.sh line 7:
+rm -rf $dir/*
+       ^----^ SC2115 (warning): Use "${var:?}" to ensure this never expands to /* .
+       ^--^ SC2154 (warning): dir is referenced but not assigned.
+       ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+rm -rf "$dir"/*
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2045 -- Iterating over ls output is fragi...
+  https://www.shellcheck.net/wiki/SC2115 -- Use "${var:?}" to ensure this nev...
+  https://www.shellcheck.net/wiki/SC2154 -- dir is referenced but not assigned.
+[exit status 1]
+

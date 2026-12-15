@@ -2,9 +2,18 @@
 *.log
 *.log.gz
 !logscope/tests/sample.log
+!logscope/tests/scenarios/*.log
 
 # Editor and OS files
 .vscode/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Local-only Claude Code and course files
+docs/
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Tool-generated (GitHub Copilot app modernization), unrelated to this project
+.github/modernize/

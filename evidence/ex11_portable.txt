@@ -1,0 +1,8 @@
+$ cd examples && bash ex11_portable.sh
+sky is blue
+[exit status 0]
+
+$ cd examples && dash ex11_portable.sh
+ex11_portable.sh: 3: Syntax error: "(" unexpected
+[exit status 2]
+

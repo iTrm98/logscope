@@ -1,0 +1,7 @@
+$ cd examples && bash ex12_readability.sh
+final.draft.txt
+/home/student/reports
+/home/student/reports/final.draft
+/home/student/reports/final
+[exit status 0]
+

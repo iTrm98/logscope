@@ -1,0 +1,52 @@
+$ logscope/logscope.sh -n 3 logscope/tests/sample.log
+logscope.sh: skipped 1 malformed line(s)
+logscope report: logscope/tests/sample.log
+Requests: 10   Unique IPs: 4   Data sent: 13.6 KB
+  2xx         4   40.0%
+  3xx         1   10.0%
+  4xx         4   40.0%
+  5xx         1   10.0%
+
+Top 3 client IPs
+         3  203.0.113.5
+         3  198.51.100.7
+         2  203.0.113.9
+
+Top 3 paths
+         3  /login
+         2  /index.html
+         2  /api/data
+
+Top 3 status codes
+         4  200
+         2  404
+         2  401
+[exit status 0]
+
+$ logscope/logscope.sh -s 404 logscope/tests/sample.log
+logscope.sh: skipped 1 malformed line(s)
+logscope report: logscope/tests/sample.log (status 404 only)
+Requests: 2   Unique IPs: 1   Data sent: 0.5 KB
+  4xx         2  100.0%
+
+Top 10 client IPs
+         2  192.0.2.44
+
+Top 10 paths
+         1  /wp-login.php
+         1  /admin
+[exit status 0]
+
+$ logscope/logscope.sh -n abc logscope/tests/sample.log
+logscope.sh: -n needs a positive integer
+[exit status 1]
+
+$ logscope/logscope.sh /no/such/file.log
+logscope.sh: cannot read '/no/such/file.log'
+[exit status 2]
+
+$ logscope/logscope.sh -s 418 logscope/tests/sample.log
+logscope.sh: skipped 1 malformed line(s)
+logscope.sh: no matching requests found
+[exit status 3]
+

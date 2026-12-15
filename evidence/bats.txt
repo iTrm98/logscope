@@ -1,0 +1,25 @@
+$ bats logscope/tests/
+1..21
+ok 1 counts valid requests and skips the malformed line
+ok 2 -s filters by status code
+ok 3 -n limits each list
+ok 4 reads standard input
+ok 5 reads gzip-compressed logs
+ok 6 rejects bad -n and -s values with exit 1
+ok 7 missing file exits 2
+ok 8 no matching requests exits 3
+ok 9 -h prints usage and exits 0
+ok 10 unknown option -x exits 1 with a message on stderr
+ok 11 -n without a value exits 1 with a message on stderr
+ok 12 an explicit - reads standard input
+ok 13 two files are combined and the counts add up
+ok 14 a 304 with size - is a request of 0 bytes
+ok 15 a file of only malformed lines exits 3 and reports the skipped count
+ok 16 -n larger than the number of values prints all of them
+ok 17 a huge -n prints the full report and exits 0
+ok 18 summary is the same under LC_ALL=C and C.UTF-8
+ok 19 a directory argument exits 2
+ok 20 a corrupt .gz file exits 2
+ok 21 100k lines with -n 3 print all three lists
+[exit status 0]
+

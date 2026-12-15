@@ -97,7 +97,7 @@ cat access.log | ./logscope.sh -n 3
 | --- | --- |
 | 0 | Success |
 | 1 | Usage error (bad or missing option value, unknown option) |
-| 2 | A file cannot be read |
+| 2 | A file cannot be read (missing, a directory, or a corrupt `.gz`) |
 | 3 | No matching requests found |
 
 ### Example output
@@ -135,13 +135,23 @@ The IP addresses in the test data come from the ranges reserved for documentatio
 - Bash coordinates and `awk`/`sort` do the data work. No log line is processed in a Bash loop.
 - Each line is split on double quotes rather than spaces, because the user-agent field contains spaces.
 - Every list ends with `awk 'NR <= n'` instead of `head -n`. Under `set -o pipefail`, `head` exits early, the `sort` before it is killed by SIGPIPE, and the pipeline fails with status 141 on large inputs.
+- The script sets `LC_ALL=C`, so `sort` and `awk` compare bytes. The output is the same as in a UTF-8 locale, and it is faster with gawk.
 - A temporary file from `mktemp` is removed by `trap ... EXIT` on every exit path.
 
 ### Tests
 
+The suite has 21 tests and needs bats-core 1.5 or later. It covers options and usage errors, stdin, `.gz` and multiple files, malformed lines, every exit code, and a SIGPIPE regression test on a 100,000-line generated log.
+
 ```bash
 bats logscope/tests/
-shellcheck logscope/logscope.sh
+shellcheck logscope/logscope.sh logscope/tests/*.sh
+
+# run the suite against another copy of the script
+LOGSCOPE=/path/to/other.sh bats logscope/tests/
+
+# run the suite with mawk instead of the default awk
+mkdir -p /tmp/mawkbin && ln -sf /usr/bin/mawk /tmp/mawkbin/awk
+PATH=/tmp/mawkbin:$PATH bats logscope/tests/
 ```
 
 ### Benchmark
@@ -153,3 +163,14 @@ time logscope/tests/naive_top_ips.sh /tmp/access_1m.log > /dev/null
 ```
 
 `gen_log.sh` uses a fixed random seed, so the same awk version always produces the same log.
+
+### Reproducing the results
+
+`tools/reproduce.sh` rebuilds the `evidence/` folder: the environment, the output and exit status of every example (ex13 is only checked with ShellCheck, never run), the three ex09 timing runs with their means, logscope on `tests/sample.log` including the exit codes 1, 2 and 3, and the bats and ShellCheck results (bats also runs once with mawk). `evidence/bench.txt` holds the logscope and `naive_top_ips.sh` timings plus the SIGPIPE demonstration, and `evidence/facts.md` compares the measured values with the report.
+
+```bash
+tools/reproduce.sh              # run it again to confirm: only dates and timings differ
+tools/demo.sh                   # paced demo for a screen recording (waits for Enter)
+```
+
+The examples run in a temporary copy, so no stray files appear in the repository.

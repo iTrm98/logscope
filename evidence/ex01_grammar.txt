@@ -1,0 +1,5 @@
+$ cd examples && bash ex01_grammar.sh
+B
+if then fi
+[exit status 0]
+
